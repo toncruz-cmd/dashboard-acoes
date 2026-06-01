@@ -2,6 +2,26 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## GitHub Repository
+
+Este projeto está hospedado em: https://github.com/toncruz-cmd/dashboard-acoes
+
+### Sincronização Automática com GitHub
+
+Toda vez que Claude Code editar ou criar um arquivo neste projeto, um hook automático faz:
+1. `git add -A` — adiciona todas as mudanças
+2. `git commit -m "auto: atualizacao automatica via Claude Code"` — cria o commit
+3. `git push` — envia para o GitHub
+
+O hook está configurado em `.claude/settings.json` (evento `PostToolUse` nos tools `Edit` e `Write`).
+
+Para commitar e enviar manualmente ao GitHub:
+```bash
+git add -A
+git commit -m "mensagem do commit"
+git push
+```
+
 ## Running the App
 
 ```bash

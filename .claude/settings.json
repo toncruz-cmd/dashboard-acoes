@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "$repo = 'C:\\Users\\hueli\\OneDrive\\Documentos\\Projeto do ClaudeCode\\dashboard_acoes'; git -C $repo add -A; $changes = git -C $repo status --porcelain; if ($changes) { git -C $repo commit -m 'auto: atualizacao automatica via Claude Code'; git -C $repo push }",
+            "timeout": 30,
+            "statusMessage": "Sincronizando com GitHub...",
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}
